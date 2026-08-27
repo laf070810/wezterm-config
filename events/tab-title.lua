@@ -546,7 +546,17 @@ M.setup = function(opts)
 
    ---@cast valid_opts Event.TabTitleOptions
 
-   if tonumber(wezterm.version:sub(1, 8)) < PROGRESS_MIN_VERSION then
+   local version_date = tonumber(wezterm.version:match('^(%d%d%d%d%d%d%d%d)'))
+
+   if not version_date then
+      local year, month, day = wezterm.version:match('(%d%d%d%d)%-(%d%d)%-(%d%d)')
+
+      if year then
+         version_date = tonumber(year .. month .. day)
+      end
+   end
+
+   if not version_date or version_date < PROGRESS_MIN_VERSION then
       valid_opts.show_progress = false
    end
 
