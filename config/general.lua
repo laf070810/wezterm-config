@@ -6,6 +6,7 @@ return {
    exit_behavior_messaging = 'Verbose',
    status_update_interval = 1000,
    audible_bell = 'Disabled',
+   notification_handling = 'AlwaysShow',
 
    scrollback_lines = 20000,
 
